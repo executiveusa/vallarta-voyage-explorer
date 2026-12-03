@@ -6,7 +6,7 @@ const CURATED_EXPERIENCES = [
     title: "Vallarta Botanical Garden",
     location: "Cabo Corrientes · South Shore",
     description:
-      "Private curator-led orchid and cloud-forest walks, hummingbird conservatory mornings, and bespoke farm-to-table lunches overlooking the Horcones River canyon.",
+      "Private curator-led orchid and cloud-forest walks, hummingbird conservatory mornings, and custom farm-to-table lunches overlooking the Horcones River canyon.",
     tags: ["Private Botanical Walk", "Owner-Vetted", "Eco-Tourism"],
     featured: true,
   },
