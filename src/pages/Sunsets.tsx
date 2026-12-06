@@ -197,18 +197,16 @@ const Sunsets = () => {
             ))}
           </div>
 
-          {/* Map Placeholder */}
+          {/* Concierge Coordinates Callout */}
           <section className="mb-20">
-            <div className="bg-gray-100 rounded-3xl p-8 md:p-12 text-center border-2 border-dashed border-gray-300 relative overflow-hidden">
+            <div className="bg-stone-50 rounded-3xl p-8 md:p-12 text-center border border-stone-200 relative overflow-hidden">
                <div className="relative z-10">
-                 <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                 <h3 className="text-2xl font-bold text-gray-800 mb-2">Interactive Map Coming Soon</h3>
-                 <p className="text-gray-600 max-w-md mx-auto">
-                   We are mapping every secret rooftop and hidden beach coordinate. Check back shortly for the full interactive experience.
+                 <MapPin className="w-10 h-10 text-amber-700 mx-auto mb-4" />
+                 <h3 className="text-2xl font-bold text-stone-900 mb-2">Private Rooftop &amp; Cove Coordinates</h3>
+                 <p className="text-stone-600 max-w-md mx-auto">
+                   Our concierge shares verified sunset timing, tide notes, and direct access pins for every location above upon booking.
                  </p>
                </div>
-               {/* Decorative background pattern */}
-               <div className="absolute inset-0 opacity-5 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gray-900 via-gray-100 to-gray-100"></div>
             </div>
           </section>
 
