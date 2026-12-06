@@ -19,12 +19,12 @@ const CURATED_EXPERIENCES = [
     tags: ["Private Charter", "Concierge Vetted", "Villa Groups"],
   },
   {
-    badge: "Founder-Led Series · Coming Soon",
+    badge: "Founder-Led Series · By Reservation",
     title: "The Verified Vallarta Walking Tour",
     location: "Zona Romántica & Versalles",
     description:
       "An intimate, invitation-only culinary and craft walk hosted directly with the local founders, chefs, and artisans we personally know and interview on camera.",
-    tags: ["Direct Owner Access", "Small Group", "Waitlist Open"],
+    tags: ["Direct Owner Access", "Small Group", "Private Booking"],
   },
 ];
 
@@ -42,7 +42,7 @@ export default function LuxuryConciergeShowcase() {
             Verified Vallarta · Trust-First Luxury Concierge
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-stone-950 sm:text-4xl">
-            Private tours, botanical sanctuaries &amp; curated gatherings — vetted in person.
+            Private tours, botanical sanctuaries &amp; curated gatherings, vetted in person.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">
             Built for discerning travelers, luxury Airbnb hosts, and private villa concierges who refuse tourist traps.
@@ -99,7 +99,7 @@ export default function LuxuryConciergeShowcase() {
                 For Eco-Tourism, Luxury Hospitality &amp; Villa Hosts
               </p>
               <h3 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-                More than a directory — a live digital growth engine for Puerto Vallarta&apos;s finest businesses.
+                More than a directory: a live digital growth engine for Puerto Vallarta&apos;s finest businesses.
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-stone-300 sm:text-base">
                 Backed by KUPURI Media, we produce on-location founder interviews, editorial video ads, and high-intent

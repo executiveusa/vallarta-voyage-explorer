@@ -24,8 +24,8 @@ export default function Footer() {
               style={{ color: 'rgba(245,240,232,0.4)', fontSize: '13px' }}
             >
               {isEs
-                ? 'No construimos sitios web. Construimos mundos.'
-                : "We don't build websites. We build worlds."}
+                ? 'Directorio curado y concierge verificado en persona en Puerto Vallarta.'
+                : 'Curated directory and in-person vetted concierge in Puerto Vallarta.'}
             </p>
 
             {/* Nonprofit callout */}
@@ -34,7 +34,7 @@ export default function Footer() {
               style={{ background: 'rgba(74,222,128,0.06)', border: '1px solid rgba(74,222,128,0.12)' }}
             >
               <p className="text-xs font-semibold mb-1" style={{ color: '#4ade80' }}>
-                ♥ Indigo Asoul Project / NW Kids
+                Indigo Asoul Project / NW Kids
               </p>
               <p style={{ fontSize: '11px', color: 'rgba(245,240,232,0.35)' }}>
                 {isEs
@@ -52,7 +52,7 @@ export default function Footer() {
             >
               {isEs ? 'Explora' : 'Explore'}
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-1">
               {[
                 { label: isEs ? 'Directorio' : 'Directory', to: '/directory' },
                 { label: isEs ? 'Atardeceres' : 'Sunsets', to: '/sunsets' },
@@ -62,7 +62,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="hover:text-vv-gold transition-colors"
+                    className="inline-flex min-h-[44px] items-center hover:text-vv-gold transition-colors"
                     style={{ color: 'rgba(245,240,232,0.45)', fontSize: '13px' }}
                   >
                     {link.label}
@@ -83,7 +83,7 @@ export default function Footer() {
             <div className="space-y-4">
               <a
                 href="https://instagram.com/verifiedvallarta"
-                className="flex items-center gap-3 hover:text-vv-gold transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-3 hover:text-vv-gold transition-colors"
                 style={{ color: 'rgba(245,240,232,0.45)', fontSize: '13px' }}
               >
                 <Instagram className="w-4 h-4 flex-shrink-0" style={{ color: '#c9a84c' }} />
@@ -91,10 +91,10 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-6">
               <Link to="/claim">
                 <div
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer hover:opacity-90 transition-opacity font-semibold tracking-widest uppercase"
+                  className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-full cursor-pointer hover:opacity-90 transition-opacity font-semibold tracking-widest uppercase"
                   style={{
                     background: 'linear-gradient(135deg, #c9a84c, #d4b85a)',
                     color: '#0a1628',
@@ -110,16 +110,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom section */}
-        <div className="pt-10 border-t border-gray-800 text-center md:text-left md:flex md:justify-between text-gray-500 text-sm">
+        <div className="pt-10 border-t border-gray-800 text-center md:text-left md:flex md:justify-between md:items-center text-gray-500 text-sm">
           <div>
             <p>© {year} Verified Vallarta</p>
           </div>
-          <nav aria-label={isEs ? 'Confianza y legal' : 'Trust and legal'} className="mt-4 md:mt-0 flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link to="/verified" className="hover:text-white">{isEs ? 'Cómo verificamos' : 'How we verify'}</Link>
-            <Link to="/how-we-make-money" className="hover:text-white">{isEs ? 'Cómo ganamos dinero' : 'How we make money'}</Link>
-            <Link to="/report" className="hover:text-white">{isEs ? 'Reportar un problema' : 'Report a problem'}</Link>
-            <Link to="/privacidad" className="hover:text-white">{isEs ? 'Privacidad' : 'Privacy'}</Link>
-            <Link to="/terms" className="hover:text-white">{isEs ? 'Términos' : 'Terms'}</Link>
+          <nav aria-label={isEs ? 'Confianza y legal' : 'Trust and legal'} className="mt-4 md:mt-0 flex flex-wrap justify-center gap-x-6 gap-y-1">
+            <Link to="/verified" className="inline-flex min-h-[44px] items-center hover:text-white">{isEs ? 'Cómo verificamos' : 'How we verify'}</Link>
+            <Link to="/how-we-make-money" className="inline-flex min-h-[44px] items-center hover:text-white">{isEs ? 'Cómo ganamos dinero' : 'How we make money'}</Link>
+            <Link to="/report" className="inline-flex min-h-[44px] items-center hover:text-white">{isEs ? 'Reportar un problema' : 'Report a problem'}</Link>
+            <Link to="/privacidad" className="inline-flex min-h-[44px] items-center hover:text-white">{isEs ? 'Privacidad' : 'Privacy'}</Link>
+            <Link to="/terms" className="inline-flex min-h-[44px] items-center hover:text-white">{isEs ? 'Términos' : 'Terms'}</Link>
           </nav>
         </div>
       </div>
