@@ -19,9 +19,10 @@ const SKY: Record<Phase, string> = {
 
 const T = {
   en: {
-    h1: 'Puerto Vallarta, honestly.',
-    sub: 'A local guide for visitors. We list a place only after we have checked it, and we say how we check. Nothing is listed yet while we verify the first businesses.',
+    h1: 'Puerto Vallarta, vetted in person.',
+    sub: 'Private tours, botanical sanctuaries, and local hospitality personally inspected with their founders. Zero tourist traps.',
     cta: 'Browse the directory',
+    ctaSecondary: 'Private collection',
     sunsetToday: 'Sunset today',
     sunriseToday: 'Sunrise',
     toSunset: 'until sunset',
@@ -33,9 +34,10 @@ const T = {
     phase: { day: 'Daytime', dawn: 'Dawn', golden: 'Golden hour', dusk: 'Dusk', night: 'Night' },
   },
   es: {
-    h1: 'Puerto Vallarta, con honestidad.',
-    sub: 'Una guía local para visitantes. Solo listamos un lugar después de revisarlo, y explicamos cómo lo revisamos. Por ahora no hay negocios listados mientras verificamos los primeros.',
+    h1: 'Puerto Vallarta, verificado en persona.',
+    sub: 'Recorridos privados, santuarios botánicos y hospitalidad local revisados personalmente con sus fundadores. Cero trampas turísticas.',
     cta: 'Ver el directorio',
+    ctaSecondary: 'Colección privada',
     sunsetToday: 'Atardecer hoy',
     sunriseToday: 'Amanecer',
     toSunset: 'para el atardecer',
@@ -64,48 +66,73 @@ export default function HeroSection() {
     ? hms(times.sunset.getTime() - now.getTime())
     : null
   const nightOverlay = phase === 'night' || phase === 'dusk'
-  const cloudy = weather ? Math.min(0.45, (weather.cloudPct / 100) * 0.45) : 0
+  const cloudy = weather ? Math.min(0.32, (weather.cloudPct / 100) * 0.32) : 0
 
   return (
     <section
-      className="relative min-h-[100dvh] w-full overflow-hidden"
-      style={{ background: SKY[phase] }}
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#050a18]"
       aria-label={t.phase[phase]}
     >
+      {/* Full-bleed golden-hour Banderas Bay photography */}
+      <img
+        src="/hero-vallarta.webp"
+        alt="Bahía de Banderas y Puerto Vallarta al atardecer"
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      {/* Subtle live sun-phase atmospheric tint */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: `rgba(120,130,145,${cloudy})`, mixBlendMode: 'multiply' }}
+        className="absolute inset-0 pointer-events-none opacity-35 mix-blend-multiply"
+        style={{ background: SKY[phase] }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 h-72 pointer-events-none"
-        style={{ background: 'linear-gradient(180deg,transparent,rgba(5,10,24,0.6))' }}
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: `rgba(12,18,32,${cloudy})` }}
+      />
+      {/* Directional legibility scrim */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(5,10,24,0.45) 0%, rgba(5,10,24,0.18) 38%, rgba(5,10,24,0.82) 100%)',
+        }}
       />
 
       <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-6xl flex-col justify-end gap-10 px-6 pb-14 pt-32 md:flex-row md:items-end md:justify-between md:px-10 md:pb-20">
         <div className="max-w-xl">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#f5f0e8]/80">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#e8c87a]">
             Verified Vallarta · {t.phase[phase]}
           </p>
           <h1
-            className="mb-5 text-5xl font-semibold leading-[1.05] text-[#f5f0e8] md:text-7xl"
-            style={{ fontFamily: 'Cormorant Garamond, serif', textShadow: '0 2px 24px rgba(0,0,0,0.35)' }}
+            className="mb-5 text-5xl font-semibold leading-[1.03] text-[#f5f0e8] md:text-7xl"
+            style={{ fontFamily: 'Cormorant Garamond, serif', textShadow: '0 4px 28px rgba(0,0,0,0.55)' }}
           >
             {t.h1}
           </h1>
-          <p className="mb-8 text-base leading-relaxed text-[#f5f0e8]/90 md:text-lg" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.4)' }}>
+          <p className="mb-8 text-base leading-relaxed text-[#f5f0e8]/90 md:text-lg" style={{ color: 'rgba(245,240,232,0.92)', textShadow: '0 2px 14px rgba(0,0,0,0.6)' }}>
             {t.sub}
           </p>
-          <Link
-            to="/directory"
-            className="inline-flex items-center rounded-full bg-[#f5f0e8] px-8 py-4 text-base font-semibold text-[#0b1630] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1630]"
-          >
-            {t.cta}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/directory"
+              className="inline-flex min-h-[48px] items-center rounded-full bg-[#f5f0e8] px-8 py-3.5 text-sm font-semibold text-[#0b1630] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1630]"
+            >
+              {t.cta}
+            </Link>
+            <a
+              href="#verified-collection"
+              className="inline-flex min-h-[48px] items-center rounded-full border border-[#f5f0e8]/45 bg-[#050a18]/45 px-7 py-3.5 text-sm font-semibold text-[#f5f0e8] backdrop-blur-md transition-colors hover:border-[#f5f0e8] hover:bg-[#050a18]/65"
+            >
+              {t.ctaSecondary}
+            </a>
+          </div>
         </div>
 
         <aside
-          className="w-full max-w-xs rounded-2xl p-5 text-[#f5f0e8] md:w-80"
-          style={{ background: 'rgba(5,10,24,0.62)' }}
+          className="w-full max-w-xs rounded-2xl border border-white/15 p-5 text-[#f5f0e8] backdrop-blur-md md:w-80"
+          style={{ background: 'rgba(5,10,24,0.68)' }}
         >
           <SunArc times={times} now={now} label={t.arcLabel} />
           <dl className="mt-3 space-y-1 text-sm">
