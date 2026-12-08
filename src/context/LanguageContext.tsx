@@ -82,7 +82,15 @@ const LanguageContext = createContext<LanguageContextType>({
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     try {
-      return (localStorage.getItem('vv-lang') as Lang) || 'es'
+      const urlLang = new URLSearchParams(window.location.search).get('lang')
+      if (urlLang === 'en' || urlLang === 'es') {
+        localStorage.setItem('vv-lang', urlLang)
+        document.documentElement.lang = urlLang
+        return urlLang
+      }
+      const saved = (localStorage.getItem('vv-lang') as Lang) || 'es'
+      document.documentElement.lang = saved
+      return saved
     } catch {
       return 'es'
     }
@@ -90,7 +98,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLang = (l: Lang) => {
     setLangState(l)
-    try { localStorage.setItem('vv-lang', l) } catch { /* storage unavailable */ }
+    try {
+      localStorage.setItem('vv-lang', l)
+      document.documentElement.lang = l
+    } catch { /* storage unavailable */ }
   }
 
   const t = (key: string): string => {
